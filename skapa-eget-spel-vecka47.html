@@ -22,11 +22,11 @@
     getPixel(x, y - player.size).blue > 250;
  }
 
-function touchesGreenWall(x, y) {
-  return getPixel(x + player.size, y).green > 250||
-  getPixel(x - player.size, y).green > 250||
-  getPixel(x, y + player.size).green > 250||
-  getPixel(x, y, + player.size).green > 250||
+ function touchesGreenWall(x, y) {
+   return getPixel(x + player.size, y).green > 250||
+   getPixel(x - player.size, y).green > 250||
+   getPixel(x, y + player.size).green > 250||
+   getPixel(x, y - player.size).green > 250;
  }
 
 
@@ -110,9 +110,18 @@ function update() {
   { x: 420, y: 662, width: 12, height: 80, color: "blue" },
   { x: 1200, y: 512, width: 12, height: 138, color: "blue" },
   { x: 1300, y: 662, width: 12, height: 93, color: "blue" }
-];
+
+];for (var i = 0; i < walls.length; i++) {
+  rectangle(
+    walls[i].x,
+    walls[i].y,
+    walls[i].width,
+    walls[i].height,
+    walls[i].color
+  );
+}
   //Målet, den gröna plattan. 
-  rectangle(1670, 796, 80, 25, "green");
+  rectangle(1670, 796, 80, 25, "#00FF00");
 
   //Funktionen drawZombie används för att rita ut zombies på angivna kordinater. 
   drawZombie(zombie1.x, zombie1.y);
@@ -137,7 +146,7 @@ if(keyboard.s || keyboard.down) {
     nextY = player.y + player.speed;
 }
 
-if(distance(player, zombie1) < 25) {
+if(distance(player, zombie1) < 40) {
     text(280, 250, 50, "You were slain...", "red");
     stopUpdate();
 }
@@ -193,6 +202,14 @@ if(touchesBlueWall(player.x, nextY)){
     player.y = nextY
 }
 
+if(touchesGreenWall(nextX, player.y)){
+  picture(0, 0, goalHitImage, totalWidth, totalHeight);
+  stopUpdate();
+  return;
+} else{
+  player.x = nextX
+}
+
 if(touchesGreenWall(player.x, nextY)){
   picture(0, 0, goalHitImage, totalWidth, totalHeight);
   stopUpdate();
@@ -200,8 +217,6 @@ if(touchesGreenWall(player.x, nextY)){
 } else{
   player.y = nextY
 }
-
-
 
 
 /*if(touchesBlueWall(zombie2.y, player.x)){
@@ -235,6 +250,27 @@ circle(player.x, player.y, player.size, player.color);
 //Fredag vecka47 idag har jag gjort klart labyrinten, ändrat bakgrundsfärg, zombie färg/storlek. Jag fick höja //return getPixel(x + player.size, y).blue > 5|| till > 250 istället för att den blåa färgen var för blå.
 //Anledningen var att de vanliga zombierna hade lite blått i sig då grön har blå i sig. Nu när mina zombies träffar mig så dyker det upp en text där det står  "You were slain..." 
 // Måste göra alla mina rectangles till object så att zombies inte kan gå igenom väggar. 
+
+
+//2026-12-03 jag fixade mina objects för väggarna och nu har jag bekymmer att rita väggarna. Fixade med for (var i = 0; i < walls.length; i++) {
+  //rectangle(
+    //walls[i].x,
+    //walls[i].y,
+    //walls[i].width,
+   //walls[i].height,
+    //walls[i].color
+  //);
+//}
+//Men failed to execute 'getImageData' on 'CanvasRenderingContext2D': Value is not of type 'long' dyker fortfarande upp. 
+//nvm hittade felet. Hade skrivit player.y med ett stort Y istället för litet. 
+
+//När jag åkte in i det gröna målet så dök obama inte upp och jag var helt säker på att jag hade skrivit allt rätt, vilket jag hade men det var färgen det var fel på. Det räckte inte med att skriva Green utan jag fick skriva in 00FF00 för att vara mer specifik. 
+//Problemet löste sig
+
+
+//Nu fick jag precis en ny idé. Istället för att jag ska få zombierna att få zombierna att patrulera runt som spökena i pacman, så kan jg lägga till 10 zombies som jagar mig.
+//Jag ska placera ut zombies över hela labyrinten och när en har fastnat bakom en vägg så börjar en annan att jaga mig. 
+
 
 
 
