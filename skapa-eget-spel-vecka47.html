@@ -12,6 +12,8 @@
  var player = {x: 95, y: 50, size:20, color:"red", speed:4}; //Variabeln för spelaren/bollen. 
  
  var wallHitImage = "scarymazegame.jpg"
+
+ var goalHitImage = "obama.jpg"
  //Bilden som poppar upp när man dör ^^
  function touchesBlueWall(x, y) {
     return getPixel(x + player.size, y).blue > 250||
@@ -19,6 +21,16 @@
     getPixel(x, y + player.size).blue > 250||
     getPixel(x, y - player.size).blue > 250;
  }
+
+function touchesGreenWall(x, y) {
+  return getPixel(x + player.size, y).green > 250||
+  getPixel(x - player.size, y).green > 250||
+  getPixel(x, y + player.size).green > 250||
+  getPixel(x, y, + player.size).green > 250||
+ }
+
+
+
 
 //Deras position och hastighet. 
 var zombie1 = { x: 300, y: 220, speed: 1 };
@@ -47,56 +59,60 @@ function update() {
   rectangle(0, 0, totalWidth, totalHeight, "black") //Bakgrunden 
 
 
-  //Allt nedanför är för labyrinten. 
-  rectangle(125, 90, 775, 12, "blue"); //vänster uppe
-  rectangle(900, 90, 925, 12, "blue");
-  rectangle(55, 90, 12, 720, "blue");
-  rectangle(1813, 90, 12, 720, "blue");
-  rectangle(55, 798, 1615, 12, "blue");
-  rectangle(1750, 798, 75, 12, "blue");
+ var walls = [
+  { x: 125, y: 90, width: 775, height: 12, color: "blue" }, // vänster uppe
+  { x: 900, y: 90, width: 925, height: 12, color: "blue" },
+  { x: 55, y: 90, width: 12, height: 720, color: "blue" },
+  { x: 1813, y: 90, width: 12, height: 720, color: "blue" },
+  { x: 55, y: 798, width: 1615, height: 12, color: "blue" },
+  { x: 1750, y: 798, width: 75, height: 12, color: "blue" },
 
-  //rectangle(67, 180, 233, 12, "blue");
-  //rectangle(420, 180, 320, 12, "blue");
-  rectangle(810, 180, 230, 12, "blue");
-  //rectangle(1280, 180, 533, 12, "blue");
+  // Inaktiva väggar:
+  // { x: 67, y: 180, width: 233, height: 12, color: "blue" },
+  // { x: 420, y: 180, width: 320, height: 12, color: "blue" },
+  { x: 810, y: 180, width: 230, height: 12, color: "blue" },
+  // { x: 1280, y: 180, width: 533, height: 12, color: "blue" },
 
-  rectangle(300, 102, 12, 78, "blue");
-  rectangle(420, 192, 12, 128, "blue");
-  rectangle(740, 102, 12, 78, "blue");
-  //rectangle(870, 192, 12, 128, "blue");
-  rectangle(1100, 102, 12, 155, "blue");
-  rectangle(1280, 192, 12, 128, "blue");
+  { x: 300, y: 102, width: 12, height: 78, color: "blue" },
+  { x: 420, y: 192, width: 12, height: 128, color: "blue" },
+  { x: 740, y: 102, width: 12, height: 78, color: "blue" },
+  // { x: 870, y: 192, width: 12, height: 128, color: "blue" },
+  { x: 1100, y: 102, width: 12, height: 155, color: "blue" },
+  { x: 1280, y: 192, width: 12, height: 128, color: "blue" },
 
-  rectangle(67, 320, 143, 12, "blue");
-  rectangle(330, 320, 270, 12, "blue");
-  rectangle(720, 320, 280, 12, "blue");
-  rectangle(1120, 320, 280, 12, "blue");
-  rectangle(1470, 320, 253, 12, "blue");
+  { x: 67, y: 320, width: 143, height: 12, color: "blue" },
+  { x: 330, y: 320, width: 270, height: 12, color: "blue" },
+  { x: 720, y: 320, width: 280, height: 12, color: "blue" },
+  { x: 1120, y: 320, width: 280, height: 12, color: "blue" },
+  { x: 1470, y: 320, width: 253, height: 12, color: "blue" },
 
-  rectangle(210, 192, 12, 128, "blue");
-  rectangle(600, 332, 12, 168, "blue");
-  rectangle(1000, 192, 12, 128, "blue");
-  rectangle(1400, 332, 12, 168, "blue");
+  { x: 210, y: 192, width: 12, height: 128, color: "blue" },
+  { x: 600, y: 332, width: 12, height: 168, color: "blue" },
+  { x: 1000, y: 192, width: 12, height: 128, color: "blue" },
+  { x: 1400, y: 332, width: 12, height: 168, color: "blue" },
 
-  rectangle(210, 500, 270, 12, "blue");
-  rectangle(600, 500, 300, 12, "blue");
-  rectangle(1020, 500, 260, 12, "blue");
-  rectangle(1400, 500, 250, 12, "blue");
+  { x: 210, y: 500, width: 270, height: 12, color: "blue" },
+  { x: 600, y: 500, width: 300, height: 12, color: "blue" },
+  { x: 1020, y: 500, width: 260, height: 12, color: "blue" },
+  { x: 1400, y: 500, width: 250, height: 12, color: "blue" },
 
-  rectangle(480, 382, 12, 130, "blue");
-  rectangle(888, 512, 12, 90, "blue");
-  rectangle(1280, 332, 12, 168, "blue");
-  rectangle(1712, 149, 12, 595, "blue");
+  { x: 480, y: 382, width: 12, height: 130, color: "blue" },
+  { x: 888, y: 512, width: 12, height: 90, color: "blue" },
+  { x: 1280, y: 332, width: 12, height: 168, color: "blue" },
+  { x: 1712, y: 149, width: 12, height: 595, color: "blue" },
 
-  rectangle(124, 650, 333, 12, "blue");
-  rectangle(420, 650, 480, 12, "blue");
-  rectangle(970, 650, 270, 12, "blue");
-  rectangle(1300, 650, 280, 12, "blue");
+  { x: 124, y: 650, width: 333, height: 12, color: "blue" },
+  { x: 420, y: 650, width: 480, height: 12, color: "blue" },
+  { x: 970, y: 650, width: 270, height: 12, color: "blue" },
+  { x: 1300, y: 650, width: 280, height: 12, color: "blue" },
 
-  //rectangle(300, 512, 12, 138, "blue");
-  rectangle(420, 662, 12, 80, "blue");
-  rectangle(1200, 512, 12, 138, "blue");
-  rectangle(1300, 662, 12, 93, "blue");
+  // { x: 300, y: 512, width: 12, height: 138, color: "blue" },
+  { x: 420, y: 662, width: 12, height: 80, color: "blue" },
+  { x: 1200, y: 512, width: 12, height: 138, color: "blue" },
+  { x: 1300, y: 662, width: 12, height: 93, color: "blue" }
+];
+  //Målet, den gröna plattan. 
+  rectangle(1670, 796, 80, 25, "green");
 
   //Funktionen drawZombie används för att rita ut zombies på angivna kordinater. 
   drawZombie(zombie1.x, zombie1.y);
@@ -121,7 +137,7 @@ if(keyboard.s || keyboard.down) {
     nextY = player.y + player.speed;
 }
 
-if(distance(player, zombie1) < 1) {
+if(distance(player, zombie1) < 25) {
     text(280, 250, 50, "You were slain...", "red");
     stopUpdate();
 }
@@ -176,6 +192,18 @@ if(touchesBlueWall(player.x, nextY)){
 }else{
     player.y = nextY
 }
+
+if(touchesGreenWall(player.x, nextY)){
+  picture(0, 0, goalHitImage, totalWidth, totalHeight);
+  stopUpdate();
+  return;
+} else{
+  player.y = nextY
+}
+
+
+
+
 /*if(touchesBlueWall(zombie2.y, player.x)){
     picture(0, 0, wallHitImage, totalWidth, totalHeight);
     stopUpdate();
