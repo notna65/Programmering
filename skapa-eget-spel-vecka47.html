@@ -120,6 +120,26 @@ function update() {
     walls[i].color
   );
 }
+
+function zombieWallHit(x, y) {
+  var left = x - 11;
+  var top = y - 57;
+  var width = 43;
+  var height = 63;
+
+  for (var i = 0; i < walls.length; i++) {
+    if (
+      left < walls[i].x + walls[i].width &&
+      left + width > walls[i].x &&
+      top < walls[i].y + walls[i].height &&
+      top + height > walls[i].y
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
   //Målet, den gröna plattan. 
   rectangle(1670, 796, 80, 25, "#00FF00");
 
@@ -151,7 +171,7 @@ if(distance(player, zombie1) < 40) {
     stopUpdate();
 }
 
-if (zombie1.x < player.x) {
+/*if (zombie1.x < player.x) {
     zombie1.x = zombie1.x + zombie1.speed;
   }
   if (zombie1.x > player.x) {
@@ -163,8 +183,34 @@ if (zombie1.x < player.x) {
   if (zombie1.y > player.y) {
     zombie1.y = zombie1.y - zombie1.speed;
   }
+*/
 
-  if(distance(player, zombie1) < 40) {
+
+function moveZombie(zombie) {
+  var nextX = zombie.x;
+  var nextY = zombie.y;
+
+  if(zombie.x < player.x) {
+    nextX += zombie.speed;
+  } else if(zombie.x > player.x) {
+    nextY -= zombie.speed;
+  }
+
+  if(zombieWallHit(nextX, zombie.y)) {
+    zombie.x = nextX;
+  }
+
+  if(zombieWallHit(zombie.x, nextY)) {
+    zombie.y = nextY;
+  }
+}
+
+moveZombie(zombie1);
+moveZombie(zombie2);
+
+
+
+  /*if(distance(player, zombie1) < 40) {
     text(280, 250, 50, "You were slain...", "red");
     stopUpdate();
   }
@@ -181,7 +227,7 @@ if (zombie1.x < player.x) {
   if (zombie2.y > player.y) {
     zombie2.y = zombie2.y - zombie2.speed;
   }
-
+*/
 
 
 
@@ -272,8 +318,7 @@ circle(player.x, player.y, player.size, player.color);
 //Jag ska placera ut zombies över hela labyrinten och när en har fastnat bakom en vägg så börjar en annan att jaga mig. 
 
 
-
-
+//Idag 2026-12-04 så gjorde jag function moveZombie och zombieWallHit
 
 
 
