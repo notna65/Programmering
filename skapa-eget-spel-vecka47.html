@@ -140,6 +140,7 @@ function zombieWallHit(x, y) {
 
   return false;
 }
+  
   //Målet, den gröna plattan. 
   rectangle(1670, 796, 80, 25, "#00FF00");
 
@@ -314,11 +315,11 @@ circle(player.x, player.y, player.size, player.color);
 //Problemet löste sig
 
 
-//Nu fick jag precis en ny idé. Istället för att jag ska få zombierna att få zombierna att patrulera runt som spökena i pacman, så kan jg lägga till 10 zombies som jagar mig.
+//Nu fick jag precis en ny idé. Tanken var att zombierna skulle jaga mig som spökena i pacman. -
 //Jag ska placera ut zombies över hela labyrinten och när en har fastnat bakom en vägg så börjar en annan att jaga mig. 
 
 
-//Idag 2026-12-04 så gjorde jag function moveZombie och zombieWallHit
+//Idag 2026-12-04 så gjorde jag function moveZombie och zombieWallHit. Jag kommenterade bort koden som gör att mina szombies kan röra på sig. Och nu tllsammans med den nya koden så går mina zombies rakt upp och fastnar i väggen. 
 
 
 
