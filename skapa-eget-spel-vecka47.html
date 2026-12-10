@@ -33,8 +33,8 @@
 
 
 //Deras position och hastighet. 
-var zombie1 = { x: 300, y: 220, speed: 1 };
-var zombie2 = { x: 500, y: 400, speed: 1 };
+var zombie1 = { x: 330, y: 220, speed: 1 };
+var zombie2 = { x: 520, y: 400, speed: 1 };
 
 //Funktionen för att rita ut zombies
 function drawZombie(x, y) {
@@ -187,21 +187,45 @@ if(distance(player, zombie1) < 40) {
 */
 
 
+// function moveZombie(zombie) {
+//   var nextX = zombie.x;
+//   var nextY = zombie.y;
+
+//   if(zombie.x < player.x) {
+//     nextX += zombie.speed;
+//   } else if(zombie.x > player.x) {
+//     nextY -= zombie.speed;
+//   }
+
+//   if(zombieWallHit(nextX, zombie.y)) {
+//     zombie.x = nextX;
+//   }
+
+//   if(zombieWallHit(zombie.x, nextY)) {
+//     zombie.y = nextY;
+//   }
+// }
 function moveZombie(zombie) {
   var nextX = zombie.x;
   var nextY = zombie.y;
 
-  if(zombie.x < player.x) {
+  if (zombie.x < player.x) {
     nextX += zombie.speed;
-  } else if(zombie.x > player.x) {
+  } else if (zombie.x > player.x) {
+    nextX -= zombie.speed;
+  }
+
+  if (zombie.y < player.y) {
+    nextY += zombie.speed;
+  } else if (zombie.y > player.y) {
     nextY -= zombie.speed;
   }
 
-  if(zombieWallHit(nextX, zombie.y)) {
+  if (!zombieWallHit(nextX, zombie.y)) {
     zombie.x = nextX;
   }
 
-  if(zombieWallHit(zombie.x, nextY)) {
+  if (!zombieWallHit(zombie.x, nextY)) {
     zombie.y = nextY;
   }
 }
